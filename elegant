@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegante - 洋食レストラン</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f7f4;
+        }
+
+        /* ナビゲーションバー */
+        nav {
+            background: linear-gradient(135deg, #2c1810 0%, #3d2817 100%);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-links a {
+            display: block;
+            color: #e8dcc8;
+            text-decoration: none;
+            padding: 18px 20px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            background-color: #4a3a2a;
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            background: linear-gradient(rgba(44, 24, 16, 0.6), rgba(44, 24, 16, 0.6)), url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663166495091/ujglCQIAbUSkwmIE.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #d4af37;
+            color: #2c1810;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-button:hover {
+            background-color: #e8c547;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* コンテンツセクション */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 42px;
+            margin-bottom: 50px;
+            color: #2c1810;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* 特徴セクション */
+        .features {
+            background-color: white;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f9f7f4 0%, #ede9e0 100%);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #d4af37;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #2c1810;
+            letter-spacing: 1px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* メニュー画像セクション */
+        .menu-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .menu-item-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(44, 24, 16, 0.95), transparent);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* フッター */
+        footer {
+            background: linear-gradient(135deg, #2c1810 0%, #3d2817 100%);
+            color: #e8dcc8;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            border-top: 3px solid #d4af37;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .map-container {
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .section h2 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .nav-links a {
+                border-bottom: 1px solid #4a3a2a;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ナビゲーションバー -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Elegante</a>
+            <ul class="nav-links">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="menu.html">メニュー</a></li>
+                <li><a href="access.html">アクセス</a></li>
+                <li><a href="about.html">店舗情報</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elegante</h1>
+            <p>最高の洋食体験へようこそ</p>
+            <a href="menu.html" class="cta-button">メニューを見る</a>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <section class="section" style="background-color: white;">
+        <div class="container">
+            <h2>私たちについて</h2>
+            <p style="font-size: 16px; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.8;">
+                Eleganteは、本格的な洋食の魅力を最大限に引き出すレストランです。厳選された食材と職人の技が生み出す一皿一皿は、
+                訪れるお客様に忘れられない食体験をお約束します。温かみのある店内で、特別な時間をお過ごしください。
+            </p>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🍽️ 厳選食材</h3>
+                    <p>世界中から厳選した最高品質の食材を使用。新鮮さと味わいにこだわります。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👨‍🍳 職人の技</h3>
+                    <p>経験豊かなシェフが丁寧に調理。伝統と創意が融合した料理をお楽しみください。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✨ 上質な空間</h3>
+                    <p>洗練された店内で、ゆったりとした時間をお過ごしいただけます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- メニュー紹介 -->
+    <section class="section" style="background: linear-gradient(135deg, #f9f7f4 0%, #ede9e0 100%);">
+        <div class="container">
+            <h2>看板メニュー</h2>
+            <div class="menu-showcase">
+                <div class="menu-item-image">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166495091/ZgDJtkqdnXgbOhGN.png" alt="パスタ">
+                    <div class="menu-item-label">PASTA</div>
+                </div>
+                <div class="menu-item-image">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166495091/NXFXaYVweVQnjQjZ.png" alt="オムライス">
+                    <div class="menu-item-label">OMELET RICE</div>
+                </div>
+                <div class="menu-item-image">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166495091/MbEFhjcpYnVQpWzT.png" alt="ピザ">
+                    <div class="menu-item-label">PIZZA</div>
+                </div>
+                <div class="menu-item-image">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166495091/sAndGFOuDdJImRam.png" alt="サラダ">
+                    <div class="menu-item-label">SALAD</div>
+                </div>
+                <div class="menu-item-image">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166495091/UuNqUIDIlsGlYLae.png" alt="ドリンク">
+                    <div class="menu-item-label">DRINK</div>
+                </div>
+            </div>
+            <p style="margin-top: 40px; font-size: 16px;">
+                <a href="menu.html" class="cta-button">詳細メニューを見る</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <div class="footer-info">
+            <div class="footer-section">
+                <h4>営業時間</h4>
+                <p>ランチ: 11:30 - 15:00<br>ディナー: 17:00 - 23:00<br>定休日: 月曜日</p>
+            </div>
+            <div class="footer-section">
+                <h4>お問い合わせ</h4>
+                <p>電話: 03-XXXX-XXXX<br>メール: info@elegante.jp<br>予約: 予約制となります</p>
+            </div>
+            <div class="footer-section">
+                <h4>アクセス</h4>
+                <p>〒150-0001<br>東京都渋谷区神宮前1-1-1<br>表参道駅より徒歩5分</p>
+            </div>
+        </div>
+        <p style="border-top: 1px solid #4a3a2a; padding-top: 20px; margin-top: 20px;">
+            &copy; 2024 Elegante Restaurant. All rights reserved.
+        </p>
+    </footer>
+</body>
+</html>
+
